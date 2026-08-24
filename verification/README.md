@@ -1,0 +1,34 @@
+# verification/ —— 验证资产容器
+
+> `verification/` 承载**所有仿真、Lint、Cocotb、模型、Stub 与验证门禁相关资产**(验证体系语义容器)。
+> 本目录当前为 **document-only 容器**(模板无验证资产);实例化后在此落位真实资产。
+
+## 语义定义
+
+> `verification/` = 验证资产与验证环境:testbench、仿真配置、cocotb 测试、行为模型(model)、
+> 原语 / IP stub(静态 lint 桩)、以及验证门禁所需资产。
+
+## 分类约定(有真实资产时才创建子目录)
+
+| 子目录 | 内容示例 |
+|---|---|
+| `verification/xsim/` | XSim 工程仿真脚本 / 日志配置相关资产 |
+| `verification/verilator/` | Verilator lint / 编译相关配置、`.vlt` 豁免、原语 / IP 桩 |
+| `verification/cocotb/` | cocotb 测试与 testbench(模型若独立则归 models/) |
+| `verification/models/` | 行为模型(model),如 IP 官方行为模型、Cocotb Python model |
+| `verification/stubs/` | 静态 lint 用的空壳 stub 声明(xilinx 原语 / 加密 IP) |
+
+> 原则:不为"完整"创建空子目录;确实存在真实资产时按上表落位。
+
+## 与 scripts / tools 的边界(三者正交)
+
+- `verification/` = **资产**:testbench / 模型 / 桩 / 仿真配置(验证"内容")。
+- `scripts/` = **自动化**:构建 / 回归 / 门禁的**编排入口**与模式(`scripts/README.md`,Automation Index)。
+- `tools/` = **工具**:开发 / 测试辅助(如 cocotb 环境供给 `tools/cocotb/setup_cocotb.sh`、单测调试包装 `tools/cocotb/debug_build.sh`)。
+
+归类原则:**看内容职责,不看历史路径**。资产 → verification;编排 → scripts;工具 → tools。
+
+## 门禁口径
+
+静态 lint **0 error** 与回归日志 **`ALL PASS`**(无 FAIL/Fatal/TIMEOUT)为唯一准出依据
+(single SSoT:`CLAUDE.md` §编码红线与验证门禁)。实例重建编排见 `scripts/README.md`。

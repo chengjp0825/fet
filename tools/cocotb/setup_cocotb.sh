@@ -1,27 +1,62 @@
 #!/usr/bin/env bash
-# cocotb environment setup (WSL Ubuntu, no sudo required):
-#   - create ~/cocotb_venv (Ubuntu slim python3 has no ensurepip; bootstrap
-#     pip via get-pip.py)
-#   - install cocotb==1.9.2: cocotb 2.x requires Verilator>=5.036, but this
-#     box's Debian package is 5.020; 1.9.2 is compatible with 5.020
-#     (when upgrading cocotb you must upgrade Verilator too)
-# Usage: bash setup_cocotb.sh [PyPI mirror, default Tsinghua TUNA]
+# Set up the pinned Python environment used by template validation and cocotb.
+# Usage: bash setup_cocotb.sh [PYPI_INDEX] [VENV_DIR]
+# Default VENV_DIR: $HOME/cocotb_venv
+# The script does not install Verilator; it verifies that Verilator is present.
 # Pure ASCII.
 set -euo pipefail
 
 MIRROR="${1:-https://pypi.tuna.tsinghua.edu.cn/simple}"
-VENV="$HOME/cocotb_venv"
-PY="$VENV/bin/python"
+VENV_DIR="${2:-${COCOTB_VENV:-$HOME/cocotb_venv}}"
+PYTHON_BIN="$VENV_DIR/bin/python"
+TEMP_DIR="$(mktemp -d)"
 
-if [ ! -x "$PY" ]; then
-    echo "== create venv: $VENV =="
-    python3 -m venv --without-pip "$VENV"
-    echo "== bootstrap pip (get-pip.py) =="
-    curl -sS https://bootstrap.pypa.io/get-pip.py -o /tmp/get-pip.py
-    "$PY" /tmp/get-pip.py -i "$MIRROR" --quiet
+cleanup() {
+    EXIT_RC=$?
+    rm -rf -- "$TEMP_DIR"
+    exit "$EXIT_RC"
+}
+trap cleanup EXIT
+
+for tool in python3 curl make; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        echo "ERROR: required tool not found: $tool" >&2
+        exit 2
+    fi
+done
+
+if [ ! -x "$PYTHON_BIN" ]; then
+    echo "== create venv: $VENV_DIR =="
+    python3 -m venv --without-pip "$VENV_DIR"
 fi
 
-echo "== install cocotb 1.9.2 (mirror: $MIRROR) =="
-"$PY" -m pip install -i "$MIRROR" "cocotb==1.9.2" --quiet
-"$PY" -c "import cocotb; print('cocotb', cocotb.__version__)"
-echo "OK: cocotb ready"
+if ! "$PYTHON_BIN" -m pip --version >/dev/null 2>&1; then
+    if "$PYTHON_BIN" -m ensurepip --upgrade >/dev/null 2>&1; then
+        echo "== bootstrap pip with ensurepip =="
+    else
+        GET_PIP_FILE="$TEMP_DIR/get-pip.py"
+        echo "== bootstrap pip from pypa.io =="
+        curl --fail --show-error --silent --location --retry 3 \
+            --proto '=https' --tlsv1.2 \
+            https://bootstrap.pypa.io/get-pip.py \
+            --output "$GET_PIP_FILE"
+        "$PYTHON_BIN" "$GET_PIP_FILE" -i "$MIRROR" --quiet
+    fi
+fi
+
+echo "== install pinned Python packages (index: $MIRROR) =="
+"$PYTHON_BIN" -m pip install --disable-pip-version-check -i "$MIRROR" \
+    "cocotb==1.9.2" \
+    "PyYAML==6.0.2" \
+    "jsonschema==4.23.0" \
+    --quiet
+
+"$PYTHON_BIN" -c "from importlib.metadata import version; print('cocotb', version('cocotb')); print('jsonschema', version('jsonschema')); print('PyYAML', version('PyYAML'))"
+
+if ! command -v verilator >/dev/null 2>&1; then
+    echo "ERROR: Verilator is required but was not found in PATH." >&2
+    exit 2
+fi
+
+verilator --version
+echo "OK: template Python and cocotb environment ready"

@@ -34,8 +34,8 @@
 | [standards/DOC_MAINTENANCE.md](standards/DOC_MAINTENANCE.md) | 文档分层 / SSoT / 防腐规范 | 常驻 |
 | [standards/OPERATING_RULES.md](standards/OPERATING_RULES.md) | 工程标准细则(Agent binding 见 CLAUDE.md) | 常驻 |
 | [guides/PITFALLS.md](guides/PITFALLS.md) | 排障字典(三段式格式;空白种子) | 工程启动后沉淀 |
-| [templates/REVIEW_TEMPLATE.md](templates/REVIEW_TEMPLATE.md) | 审查模板(项目无关) | 通用资产 |
-| [templates/PROBLEM_BASELINE_TEMPLATE.md](templates/PROBLEM_BASELINE_TEMPLATE.md) | 问题基线方法模板 | 首次冻结基线时采用 |
+| [templates/REVIEW_TEMPLATE.md](templates/REVIEW_TEMPLATE.md) | 证据化 FPGA / RTL / CDC / 时序 / 验证审查模板 | 通用资产 |
+| [templates/PROBLEM_BASELINE_TEMPLATE.md](templates/PROBLEM_BASELINE_TEMPLATE.md) | 含快照身份与证据矩阵的问题基线模板 | 首次冻结基线时采用 |
 | [README.md](../README.md) | 根级总览与 SSoT 速查 | 常驻 |
 | [CLAUDE.md](../CLAUDE.md) | 唯一 Agent 工作规范 | 常驻 |
 

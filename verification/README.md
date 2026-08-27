@@ -1,7 +1,10 @@
 # verification/ —— 验证资产容器
 
 > `verification/` 承载**所有仿真、Lint、Cocotb、模型、Stub 与验证门禁相关资产**(验证体系语义容器)。
-> 本目录当前为 **document-only 容器**(模板无验证资产);实例化后在此落位真实资产。
+> 本目录当前为 **document-only 容器**(无项目验证资产);实例化后在此落位真实资产。
+
+模板基础设施自己的受控正向/负向 fixture 位于根目录 `template_tests/`,不属于项目验证资产,
+不得复制后冒充实例项目功能验证。
 
 ## 语义定义
 
@@ -30,5 +33,5 @@
 
 ## 门禁口径
 
-静态 lint **0 error** 与回归日志 **`ALL PASS`**(无 FAIL/Fatal/TIMEOUT)为唯一准出依据
-(single SSoT:`CLAUDE.md` §编码红线与验证门禁)。实例重建编排见 `scripts/README.md`。
+唯一准出条件以 `CLAUDE.md` §4 验证门禁为 binding SSoT(退出码、lint `GATE: PASS`、
+本轮 `ALL PASS`、失败标记与 JUnit 联合判定)。实例重建编排见 `scripts/README.md`。

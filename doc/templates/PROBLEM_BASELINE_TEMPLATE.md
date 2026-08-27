@@ -5,6 +5,22 @@
 > 基线文件(如 `doc/PROBLEM_BASELINE.md`),并按各节填充**该工程的真实内容**。
 > 本模板本身**不含任何工程事实**;复制它**不意味着**后面那些结论成立,一切以工程实际证据为准。
 
+## 基线元数据
+
+| 字段 | 内容 |
+|---|---|
+| Project | `<PROJECT.yaml project.name>` |
+| Baseline date | `<YYYY-MM-DD>` |
+| Owner | `<name>` |
+| Git commit | `<commit>` |
+| Branch | `<branch>` |
+| RTL snapshot | `<commit / archive hash>` |
+| Constraint snapshot | `<commit / file hash>` |
+| Vivado | `<PROJECT.yaml toolchain.vivado>` |
+| Simulator | `<PROJECT.yaml toolchain.simulator>` |
+| Baseline state | `<Draft / Frozen / Superseded>` |
+| Authorized exceptions | `<scope / approver / expiry, or NONE>` |
+
 ## 基线与冻结纪律
 
 - 基线 = 某个收敛 / 验收时点的**冻结快照**;冻结期暂停 RTL / TB 修改与新增诊断代码,
@@ -38,8 +54,15 @@
 
 ## 4. 证据矩阵 (Evidence Matrix)
 
-| ID | 现象/问题 | 证据 | 结论 | 状态 | 下一步 |
-|---|---|---|---|---|---|
+| ID | 现象/问题 | 证据路径 | 生成命令 | Commit / 时间 | 能证明 | 不能证明 | 结论 | 状态 | 下一步 |
+|---|---|---|---|---|---|---|---|---|---|
+
+证据要求:
+
+- 证据必须能在不依赖对话上下文的情况下定位和复现;
+- 报告、日志、波形或回采数据记录生成命令、工具版本、Commit 和时间;
+- 明确写出证据覆盖边界,禁止从“模块通过”推断“顶层或全链路通过”;
+- 被新证据取代的记录标记 `Superseded`,保留原路径与替代原因,不得静默删除。
 
 ## 5. 结论与验收状态
 
@@ -54,4 +77,4 @@
 ## 6. 复现索引
 
 (结论必须可复现,且不依赖对话上下文:写出复现命令、特征行、报告路径;凡无历史证据的
-项目按"证据不足,不再追"记录,不为提高置信度而补推断。)
+项目按"证据不足,不再追"记录,不为提高置信度而补推断。命令写入前必须在目标环境实际执行验证。)

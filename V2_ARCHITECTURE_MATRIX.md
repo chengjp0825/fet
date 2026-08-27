@@ -1,5 +1,8 @@
 # V2 Architecture Matrix
 
+> **历史快照**:本文记录 v1→v2 迁移设计与当时的阶段状态,正文中的“等待审阅”等措辞不代表当前进度。
+> 当前事实与规则以 `CLAUDE.md`、`PROJECT.yaml`、`TEMPLATE_MANIFEST.md` 和 `CHANGELOG.md` 为准。
+
 > **Phase 2A 产物** —— v1.0 → v2.0 全部资产的迁移矩阵与决策。
 > 本文件只做**映射与决策设计**,不执行任何移动/删除/重写(Phase 2B HOLD)。
 > 依据条款:本次重构任务 Phase 2A。Phase 1 结论见 `V1_TEMPLATE_ARCHITECTURE_REVIEW.md`。

@@ -22,6 +22,7 @@
 ├── README.md                     # 模板总览 / SSoT 速查
 ├── CHANGELOG.md                  # 项目变更历史(根目录;本文件中"模板演进"条目属治理档案,见 §7)
 ├── PROJECT.yaml                  # 项目事实入口(机器可读,唯一 SSoT)
+├── PROJECT.schema.json           # PROJECT.yaml 结构与状态条件约束
 ├── CLAUDE.md                     # 本文件:唯一 Agent 工作规范
 ├── AGENTS.md                     # 兼容性指针
 ├── TEMPLATE_MANIFEST.md          # 模板来源 / 版本 / 环境快照 / 排除项
@@ -34,8 +35,9 @@
 │   ├── standards/OPERATING_RULES.md    # 工程标准细则(Impact Checklist / 验证闭环)
 │   ├── guides/PITFALLS.md        # 排障字典(Negative Memory,三段式)
 │   └── templates/                # 复用文档结构:REVIEW_TEMPLATE / PROBLEM_BASELINE_TEMPLATE
-├── verification/                 # 验证资产容器(仿真/Lint/cocotb/model/stub;当前为空容器)
-├── scripts/                      # 自动化入口(Automation Index 模式,无实体脚本)
+├── verification/                 # 项目验证资产容器(仿真/Lint/cocotb/model/stub;当前为空容器)
+├── template_tests/               # 模板自身正向/负向 Verilog+cocotb fixture
+├── scripts/                      # 模板自检实体 + 项目自动化 Automation Index
 └── tools/                        # 辅助工具(cocotb 环境 / 调试)
 ```
 
@@ -53,7 +55,8 @@
   RTL 参数 → RTL 源码;引脚分配 → XDC;时钟 / MMCM-PLL → 约束与 IP 配置;
   IP 配置 → IP 文件;模块接口 → RTL 源码;时序约束 → XDC。
 - **空值纪律**:`""` / `null` 为显式未知。**禁止猜测、禁止填假默认值。**
-- **模板状态**:`PROJECT.yaml` 全为显式空值;模板自身不携带任何工程事实。
+- **模板状态**:`PROJECT.yaml` 的具体项目事实均为显式空值;仅 RTL 语言契约预设为
+  Verilog / IEEE 1364-2001。模板自身不携带器件、板卡、顶层、时钟或业务事实。
 - **实例化后**:文档 / 脚本引用 `PROJECT.yaml` 或项目实际资产,不在文档散落第二份事实。
 
 ---
@@ -81,8 +84,11 @@
 - **脚本铁律(binding,唯一 SSoT = 本文件)**:`.ps1` / `.tcl` / `.sh` / `.bat` / `Makefile` 一律
   **纯 ASCII、无 BOM、无中文**(Windows PowerShell 5.1 会把无 BOM 的 UTF-8 按 GBK 解析,中文注释可能吞掉下一行代码)。
   其余文档如需说明此规则,只引用本文件,不得另立表述。
-- **验证门禁(binding)**:静态 lint **0 error** 与回归日志 **`ALL PASS`**(且无 FAIL / Fatal / TIMEOUT)
-  为唯一准出依据;不接受"理论上没问题"。门禁编排模式见 `scripts/README.md`。
+- **验证门禁(binding)**:静态 lint 必须同时满足进程退出码 0、**0 error** 与 `GATE: PASS`;
+  回归必须同时满足本轮进程退出码 0、本轮日志存在最终 **`ALL PASS`**、且按大小写敏感表达式
+  `(^|[^A-Za-z0-9_])FAIL(ED|URE)?([ :]|$)|Fatal|TIMEOUT` 不含真实失败标记。该表达式有意排除
+  cocotb 成功统计中的 `FAIL=0`。任一条件不满足即失败;禁止使用陈旧日志判门。JUnit 结果还必须
+  不含 `<failure` / `<error`。不接受"理论上没问题"。门禁编排模式见 `scripts/README.md`。
 - **确定性验证优先**:写入文档的所有执行命令须经实际终端执行验证,严禁写入未验证的推测性指令。
 
 ---
@@ -92,6 +98,7 @@
 | 类别 | 唯一位置 | 负责 |
 |---|---|---|
 | 项目事实(元数据 / 上下文) | `PROJECT.yaml` | name / device / board / toolchain / top / clock(machine) / strategy |
+| 项目元数据结构约束 | `PROJECT.schema.json` | 字段、类型、枚举、active 状态必填条件 |
 | Agent 工作规范 | 本文件 `CLAUDE.md` | 地图 / 铁律 / 门禁 / 命令 / 状态 |
 | Agent 兼容入口 | `AGENTS.md` | 仅指向本文件 |
 | 架构事实 | `doc/architecture/` | HDL 契约等稳定基石 |
@@ -101,6 +108,7 @@
 | 项目变更历史 | 根 `CHANGELOG.md` | 逐轮"何时 / 改了什么 / 为什么" |
 | 验证资产 | `verification/` | 仿真 / Lint / cocotb / model / stub 容器 |
 | 自动化入口 | `scripts/` | 构建 / 回归 / 门禁编排模式 |
+| 模板自测试 | `template_tests/` | 受控 Verilog-2001+cocotb 正向/负向 fixture |
 | 辅助工具 | `tools/` | 环境供给 / 测试辅助 |
 | 模板来源 / 版本 / 环境快照 | `TEMPLATE_MANIFEST.md` | lineage / exclusion / known limitations |
 
@@ -108,8 +116,11 @@
 
 ## 6. 常用命令与验证门禁
 
-模板当前**不携带实体脚本**(无 RTL / XDC / TB / 构建脚本)。命令与门禁入口:
+模板当前不携带任何**项目** RTL / XDC / TB / 构建脚本;只携带项目元数据校验、模板自检脚本与
+受控正向/负向 fixture。命令与门禁入口:
 
+- **模板统一自检**:`bash scripts/check_template.sh`(元数据 / 静态资产 / Verilog lint / cocotb 正反例)。
+- **项目元数据校验**:`python3 scripts/validate_project.py`(需 PyYAML + jsonschema;推荐使用 cocotb venv)。
 - **编排模式**:构建出 bit / 持续验收 / 全量回归 / 静态 lint / 一次性诊断的门禁四件套、双重判门、GATE 单点、
   cocotb 超时与 JUnit 判门等 → `scripts/README.md`(Automation Index)。
 - **cocotb 环境供给与单测调试**:`tools/cocotb/setup_cocotb.sh`、`tools/cocotb/debug_build.sh`。
@@ -140,6 +151,8 @@
 ## 8. 当前 Workspace 状态
 
 - Template:**FPGA Engineering Workspace Standard v2.0**(结构 / 版本见 `TEMPLATE_MANIFEST.md`)。
-- 项目事实:**无**(`PROJECT.yaml` 全空值)。不存在任何模块 / 时钟 / 引脚 / 协议事实。
-- 验证体系:容器化(`verification/`)待实例化落位;无实体脚本。
+- 项目事实:**无**(`PROJECT.yaml` 的具体项目字段为空;仅预设 Verilog / IEEE 1364-2001 语言契约)。
+  不存在任何模块 / 时钟 / 引脚 / 协议事实。
+- 项目验证体系:`verification/` 待实例化落位;模板自身已有 `template_tests/` fixture 与
+  `scripts/check_template.sh`,但它们不构成具体项目验证。
 - 尚未实例化为任何具体 FPGA 项目。

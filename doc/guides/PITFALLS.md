@@ -13,7 +13,21 @@
 - **验证命令(Verification)**: 确定性的回归命令。
 ```
 
-## 条目(空,工程自填)
+## 模板级通用条目
+
+### [cocotb 1.9.2] 断言失败但 make 仍可能返回 0
+
+- **故障现象(Symptom)**:受控负向 cocotb fixture 触发 Python `AssertionError`,日志与 JUnit 明确失败,
+  但 cocotb Makefile 顶层进程退出码仍为 0。
+- **根本原因(Root Cause)**:在已验证的 cocotb 1.9.2 + Verilator 5.020 组合中,测试结果不会可靠地
+  映射为 GNU Make 非零退出码。仅检查进程退出码会产生假通过。另一个已证伪假设是“日志中出现任意
+  `FAIL` 都代表失败”:成功汇总会包含 `FAIL=0`,无边界字符串搜索会误杀正例。
+- **修复方案(Fix)**:回归同时判定本轮退出码、最终 `ALL PASS`、排除 `FAIL=0` 的失败表达式与 JUnit
+  `<failure` / `<error`;模板负向 fixture 必须产生 JUnit 失败证据,证明联合门禁能拒绝错误 RTL。
+- **验证命令(Verification)**:`bash scripts/check_template.sh`(需 `tools/cocotb/setup_cocotb.sh`
+  供给的 Python 环境与 PATH 中兼容的 Verilator)。
+
+## 工程实例条目(初始为空)
 
 <!--
 本文件为模板种子,不含任何条目。

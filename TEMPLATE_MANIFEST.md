@@ -23,7 +23,8 @@
 | `README.md` | REWRITE | 模板总览 / SSoT 速查 |
 | `CLAUDE.md` | REWRITE(+MERGE) | 唯一 Agent 工作规范 SSoT;吸收 v1 OPERATING_RULES binding 精华与 ASCII 铁律 single SSoT |
 | `AGENTS.md` | REWRITE | 兼容性指针,仅指向 CLAUDE.md |
-| `PROJECT.yaml` | NEW | 项目元数据 / 工程上下文机器 SSoT(显式空值 schema) |
+| `PROJECT.yaml` | NEW | 项目元数据 / 工程上下文机器 SSoT(项目事实显式空值;预设 Verilog-2001 契约) |
+| `PROJECT.schema.json` | NEW | PROJECT.yaml Draft 2020-12 schema(active 状态条件校验) |
 | `CHANGELOG.md` | MOVE + REWRITE(自 doc/specs/) | 项目变更历史(根目录);含模板演进条目(治理档案) |
 | `TEMPLATE_MANIFEST.md` | REWRITE | 本文档(v2.0) |
 | `V1_TEMPLATE_ARCHITECTURE_REVIEW.md` | KEEP(transition) | 治理:重构审阅 |
@@ -36,9 +37,11 @@
 | `doc/templates/REVIEW_TEMPLATE.md` | MOVE(自 doc/specs/) | 设计审查模板(项目无关) |
 | `doc/templates/PROBLEM_BASELINE_TEMPLATE.md` | MOVE(自 doc/specs/) | 问题基线方法模板 |
 | `verification/README.md` | NEW | 验证资产容器语义与分类约定(document-only) |
-| `scripts/README.md` | REWRITE | Automation Index(构建 / 回归 / 门禁编排模式,无实体脚本) |
+| `scripts/README.md` | REWRITE | 项目 Automation Index + 模板自检入口说明(无项目绑定实体脚本) |
+| `scripts/validate_project.py` / `check_template_files.py` / `check_template.sh` | NEW | 元数据校验、静态不变量与模板统一自检 |
+| `template_tests/` | NEW | 受控 Verilog-2001+cocotb 正向/负向门禁 fixture |
 | `tools/README.md` | NEW | 辅助工具索引 |
-| `tools/cocotb/setup_cocotb.sh` | MOVE(自 xsim_check/cocotb/) | cocotb + Verilator 环境安装工具 |
+| `tools/cocotb/setup_cocotb.sh` | MOVE(自 xsim_check/cocotb/) | Python/cocotb/元数据校验依赖环境供给;验证外部 Verilator |
 | `tools/cocotb/debug_build.sh` | MOVE(自 xsim_check/cocotb/) | 单测调试包装工具 |
 
 **REMOVE(v1 → 无)**:`doc/specs/`(目录,成员已迁移)、`xsim_check/`(目录,成员已迁 `tools/cocotb/`)、
@@ -62,7 +65,8 @@
 
 本模板 **deliberately excludes** 所有项目专属实现与证据:
 
-- RTL 源码、约束(.xdc)、Vivado 工程文件(.xpr)、IP、testbench;
+- 具体项目 RTL 源码、约束(.xdc)、Vivado 工程文件(.xpr)、IP、testbench
+  (仅 `template_tests/` 内模板自测试 fixture 例外);
 - `.srcs` / `.runs` / `.cache` / `.Xil` / `.gen` / `.ip_user_files` / `.hw` / `.sim`;
 - bitstream、日志(*.log / *.jou / *.wdb / *.pb / xsim.dir)、测试结果、构建产物;
 - 全部历史审计报告、问题基线数据、CDC 基线数据、模板 CHANGELOG 中项目历史、诊断结论、编号;
@@ -104,17 +108,37 @@
 
 ## Known Limitations
 
-- **Environment snapshot(SSoT,模板开发机)**:Vivado 2023.2(Windows);WSL Ubuntu + Verilator 5.020;
-  cocotb 1.9.2。**新机器使用前须核对**;cocotb 与 Verilator 版本须匹配(升级需两者同步)。
+- **Environment snapshot(SSoT,模板开发机)**:Vivado 2023.2(Windows);Linux + Verilator 5.020;
+  cocotb 1.9.2、PyYAML 6.0.2、jsonschema 4.23.0。**新机器使用前须核对**;
+  cocotb 与 Verilator 版本须匹配(升级需两者同步)。
   这些脚本内的版本 pin 为执行事实,须与本文件声明一致。
+- **当前 Linux 用户级落位**:Verilator 位于 `$HOME/.local/verilator-5.020`,命令由
+  `$HOME/.local/bin` 暴露;Python 环境位于 `$HOME/cocotb_venv`;`$HOME/.profile` 负责新登录
+  shell 的 PATH。该落位不需要 root 权限,仅是本机环境配置,不是项目路径契约。
+- **原生 Linux 验证**:Ubuntu 22.04、Linux 6.8 内核上已完成 metadata、静态不变量、
+  Verilator lint 与 cocotb 正向/负向门禁;运行入口不依赖跨系统命令或特殊挂载路径。
 - **无 Vivado 工程文件(.xpr)**:由实例按 Vivado GUI / TCL 新建。
-- **无板级约束(.xdc)、无 RTL / IP / testbench**:全部项目专属。
-- **无构建 / 回归 / lint 脚本实体**:只含自动化编排模式(Automation Index);脚本与工程实例强绑定,须重建。
+- **无板级约束(.xdc)、无项目 RTL / IP / testbench**:`template_tests/` 仅验证模板门禁,不含项目事实。
+- **无项目构建 / 回归 / lint 脚本实体**:模板只含自身校验入口;项目脚本与工程实例强绑定,须重建。
 - **无 CDC 基线数据**:实例首个干净 build 后生成首版基线。
 - **无模板级 / 项目级问题基线**:`PROBLEM_BASELINE_TEMPLATE.md` 为方法模板,实例首次冻结时采用。
 - **`doc/templates/REVIEW_TEMPLATE.md` 中的 "GTX/MGT" 指 Xilinx 高速收发器通用术语**,与任何新工程命名无关。
 
 ## Verification(pollution audit)
+
+### 2026-08-27 executable template audit
+
+- `PROJECT.yaml` 通过 Draft 2020-12 schema;受控 `active` 缺字段样本返回 1。
+- Shell syntax、Python compile、JSON parse、Markdown 本地链接、ASCII/BOM、`.sv` 禁令均通过。
+- Verilator 5.020 对正向与负向 `.v` fixture 执行 IEEE 1364-2001 lint,均为 0 error。
+- cocotb 1.9.2 正向 fixture 通过并产生成功 JUnit;负向错误 RTL 产生 JUnit failure,
+  即使底层 make 返回 0 仍被联合门禁拒绝。
+- `scripts/check_template.sh` 最终输出 `GATE: PASS` 与 `ALL PASS`,退出码 0。
+- 缺少 Verilator 的环境供给负向检查返回 2,未被 EXIT cleanup trap 覆盖。
+
+该审计只证明模板基础设施,不证明任何具体 FPGA 项目的综合、实现、时序、DRC、CDC 或板级功能。
+
+### v2.0 pollution audit
 
 v2.0 全树执行关键词扫描(工程名、顶层模块名、器件型号、板卡、PHY、协议、引脚、时钟数值、
 时序数值、问题编号、时间戳等):**零业务命中**。允许的命中语境仅为:

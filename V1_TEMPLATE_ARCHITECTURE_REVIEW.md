@@ -1,5 +1,8 @@
 # V1 Template Architecture Review
 
+> **历史快照**:本文记录 v1.0 在当时的只读审查结果,不代表当前模板状态。
+> 当前事实与规则以 `CLAUDE.md`、`PROJECT.yaml`、`TEMPLATE_MANIFEST.md` 和 `CHANGELOG.md` 为准。
+
 > **Phase 1 产物** —— v1.0 (`FPGA_ENGINEERING_TEMPLATE`) 只读架构审查。
 > 本文件只做分析,不隐含任何修改决定;所有资产去向见 `V2_ARCHITECTURE_MATRIX.md`。
 > 依据条款:本次重构任务 Phase 1。

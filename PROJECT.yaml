@@ -25,12 +25,12 @@
 
 project:
   name: ""            # e.g. engineering workspace identity of the instance
-  type: "fpga"
-  status: "initialized"   # initialized | active | archived
+  type: ""            # e.g. fpga; keep empty until the instance is defined
+  status: ""          # initialized | active | archived
 
 device:
   family: ""          # e.g. 7 series, UltraScale+
-  part: ""            # e.g. FPGA part number (see PROJECT.md docs; not guessed)
+  part: ""            # e.g. FPGA part number; never guessed
 
 board:
   name: ""
@@ -41,6 +41,8 @@ toolchain:
   simulator: ""       # e.g. xsim, verilator
 
 design:
+  language: "verilog"
+  language_standard: "1364-2001"
   top_module: ""
   primary_clock_hz: null
 

@@ -1,5 +1,9 @@
 # V2 Release Audit(发布审计)
 
+> **历史快照**:本文的 `RELEASE READY` 仅代表 2026-08-24 当时审计的代码与文档状态,
+> 不自动覆盖后续修改。当前事实与规则以根目录 `CLAUDE.md`、`PROJECT.yaml`、
+> `TEMPLATE_MANIFEST.md` 和 `CHANGELOG.md` 为准;后续发布需重新执行对应审计。
+
 > **Phase:Release Audit** —— 确认 v2.0 是否具备"跨 PC、跨项目实例化"的发布条件。
 > 只读检查为主;仅修复必要的文档 / 引用 / 路径一致性问题;不改变 v2.0 目录架构。
 > 审计日期:2026-08-24
@@ -37,7 +41,7 @@ Document Links      PASS
 - 可点击链接 **11 个,全部解析成功**(`doc/README.md` 的 8 个相对链接、`AGENTS.md → CLAUDE.md` 等)。
 - 全树无指向不存在文件的真实链接;无 `doc/specs/`、`xsim_check/`、`archive/` 链接残留。
 - backtick 内联引用(如 `doc/standards/OPERATING_RULES.md`)均为仓库根相对路径的**文本指称**,非可点击链接;被指文件全部存在。
-- `scripts/README.md` Automation Index 中的 `run_acceptance.ps1` 等为**实例重建入口模式名**(非模板实体文件、非链接),符合 v1/v2 设计意图。
+- `scripts/README.md` Automation Index 中的 `run_acceptance.sh` 等为**实例重建入口模式名**(非模板实体文件、非链接),符合 v1/v2 设计意图。
 
 **处理**:修复 `V1_TEMPLATE_ARCHITECTURE_REVIEW.md` 表格中 2 处 `[TBD](中文短语)` 意外触发的假链接渲染(改为全角括号)。NOTE 级,已修。
 
@@ -68,12 +72,11 @@ Document Links      PASS
 
 ### 4. Template 不依赖当前 PC 绝对路径
 
-**检查**:扫描 `D:\` / `C:\` / `E:\` / `/mnt/` / `/home/` / `/tools/` / `/tmp/` 及固定路径 `FPGA_ENGINEERING_TEMPLATE`。
+**检查**:扫描 `D:\` / `C:\` / `E:\` / `/home/` / `/tools/` / `/tmp/` 及固定路径 `FPGA_ENGINEERING_TEMPLATE`。
 
 **证据**:
 - 无硬编码绝对路径依赖。仅有:
   - `TEMPLATE_MANIFEST.md` 初始化步骤中的 `D:\FW\<新工程名>\`——**示例路径**说明(任务 §四.3 允许"示例路径",非执行依赖);
-  - `scripts/README.md` 的 `/mnt/...` —— WSL 桥接**通用约定**表述;
   - 各治理文档中的 `FPGA_ENGINEERING_TEMPLATE` —— 目录名自指(name-in-tree),非路径依赖。
 - `tools/cocotb/setup_cocotb.sh` 使用 `$HOME` / `python3` / `/tmp`;`debug_build.sh` 使用 `$(dirname "$0")` + `$HOME`——**可移植引用**。
 
@@ -85,7 +88,7 @@ Document Links      PASS
 
 **证据**:
 - 全树文件自包含:21 个文件全部存在于仓库目录,无对仓库外路径 / 已删除 v1 路径的引用(§1 已证)。
-- 唯一外部依赖为**环境绑定**,且在文档中**显式声明为模板环境前提**:Vivado 2023.2、WSL Ubuntu + Verilator 5.020、cocotb 1.9.2(`TEMPLATE_MANIFEST.md` Known Limitations = 环境版本 SSoT;`README.md` 环境假设);cocotb venv 供给脚本不假定用户目录以外的固定路径。
+- 唯一外部依赖为**环境绑定**,且在文档中**显式声明为模板环境前提**:Vivado 2023.2、Linux + Verilator 5.020、cocotb 1.9.2(`TEMPLATE_MANIFEST.md` Known Limitations = 环境版本 SSoT;`README.md` 环境假设);cocotb venv 供给脚本不假定用户目录以外的固定路径。
 - 脚本无需任何"统一路径包装"(v2 仅少量 tooling script,符合任务 §四.4 不凭空增码要求)。
 
 **处理**:无 BLOCKER,无修改。

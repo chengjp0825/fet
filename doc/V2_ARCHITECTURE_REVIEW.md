@@ -1,5 +1,8 @@
 # V2 Architecture Review(自审计)
 
+> **历史快照**:本文记录 2026-08-24 的 v2.0 重构自审计,不代表后续版本的当前状态或门禁结果。
+> 当前事实与规则以根目录 `CLAUDE.md`、`PROJECT.yaml`、`TEMPLATE_MANIFEST.md` 和 `CHANGELOG.md` 为准。
+
 > **Phase 2B 产物** —— v2.0 重构完成后的自审计。
 > 本次重构基于 `V1_TEMPLATE_ARCHITECTURE_REVIEW.md`(v1 只读审查)与
 > `V2_ARCHITECTURE_MATRIX.md`(迁移映射)执行。三者构成可审计重构链。

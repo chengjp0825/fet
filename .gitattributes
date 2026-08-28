@@ -1,0 +1,21 @@
+* text=auto
+
+*.v text eol=lf
+*.vlt text eol=lf
+*.xdc text eol=lf
+*.tcl text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+Makefile text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+
+*.bit binary
+*.bin binary
+*.dcp binary
+*.ltx binary
+*.wdb binary
+*.xsa binary

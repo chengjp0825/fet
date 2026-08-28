@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PROJECT.schema.json",
+  "title": "FPGA Engineering Project Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "device",
+    "board",
+    "toolchain",
+    "design",
+    "verification"
+  ],
+  "properties": {
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "status"],
+      "properties": {
+        "name": {"type": "string"},
+        "type": {"enum": ["", "fpga"]},
+        "status": {"enum": ["", "initialized", "active", "archived"]}
+      }
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "part"],
+      "properties": {
+        "family": {"type": "string"},
+        "part": {"type": "string"}
+      }
+    },
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "revision"],
+      "properties": {
+        "name": {"type": "string"},
+        "revision": {"type": "string"}
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vivado", "simulator"],
+      "properties": {
+        "vivado": {"type": "string"},
+        "simulator": {"type": "string"}
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "language_standard", "top_module", "primary_clock_hz"],
+      "properties": {
+        "language": {"const": "verilog"},
+        "language_standard": {"const": "1364-2001"},
+        "top_module": {"type": "string"},
+        "primary_clock_hz": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "integer", "minimum": 1}
+          ]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy"],
+      "properties": {
+        "strategy": {"type": "string"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "project": {
+            "properties": {"status": {"const": "active"}},
+            "required": ["status"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "project": {
+            "properties": {
+              "name": {"minLength": 1},
+              "type": {"const": "fpga"}
+            }
+          },
+          "device": {
+            "properties": {
+              "family": {"minLength": 1},
+              "part": {"minLength": 1}
+            }
+          },
+          "toolchain": {
+            "properties": {
+              "vivado": {"minLength": 1},
+              "simulator": {"minLength": 1}
+            }
+          },
+          "design": {
+            "properties": {
+              "top_module": {"minLength": 1},
+              "primary_clock_hz": {"type": "integer", "minimum": 1}
+            }
+          },
+          "verification": {
+            "properties": {
+              "strategy": {"minLength": 1}
+            }
+          }
+        }
+      }
+    }
+  ]
+}

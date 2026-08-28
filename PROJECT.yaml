@@ -1,0 +1,50 @@
+# PROJECT.yaml
+# FPGA Engineering Workspace Standard v2.0 - Project Metadata / Engineering Context
+# (machine-readable Single Source of Truth for project-level metadata).
+#
+# SSoT scope:
+#   This file is the single machine-readable source for project-level metadata and
+#   engineering CONTEXT. It does NOT replace design assets as the source of truth.
+#   The following remain authoritative in the actual engineering assets, not here:
+#     RTL parameters          -> RTL sources
+#     Pin assignment (.xdc)   -> XDC constraint files
+#     Clock / MMCM-PLL        -> timing constraints & IP configuration
+#     IP configuration        -> IP core files
+#     Module interfaces       -> RTL sources
+#     Timing constraints      -> XDC
+#   This file only records the CONTEXT describing those facts (part numbers, board,
+#   toolchain versions, top module, strategy) so agents and scripts can locate and
+#   interpret them - and so the truth is not buried in prose.
+#
+# Rules:
+#   - Explicit empty value ("") / null means "unknown". Never guess, never invent
+#     fake defaults, never inherit facts from the template's source lineage.
+#   - The Template itself must not carry any concrete project facts.
+#   - Instantiate: copy template -> fill this file truthfully -> build the project
+#     around it. Docs must trace concrete project facts back to this file or assets.
+
+project:
+  name: ""            # e.g. engineering workspace identity of the instance
+  type: ""            # e.g. fpga; keep empty until the instance is defined
+  status: ""          # initialized | active | archived
+
+device:
+  family: ""          # e.g. 7 series, UltraScale+
+  part: ""            # e.g. FPGA part number; never guessed
+
+board:
+  name: ""
+  revision: ""
+
+toolchain:
+  vivado: ""          # e.g. 2023.2 (template dev snapshot lives in TEMPLATE_MANIFEST.md)
+  simulator: ""       # e.g. xsim, verilator
+
+design:
+  language: "verilog"
+  language_standard: "1364-2001"
+  top_module: ""
+  primary_clock_hz: null
+
+verification:
+  strategy: ""        # e.g. lint + cocotb fast regression + hardware-faithful sim

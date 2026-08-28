@@ -9,7 +9,8 @@
 1. 本文件(地图 + 铁律 + 命令 / 门禁)。
 2. 涉 RTL / 约束:先读 `doc/architecture/SPEC.md`;涉 Vivado 流程 / TCL:读
    `doc/guides/VIVADO_GUIDE.md` / `doc/guides/TCL_COMMANDS.md`;涉 testbench:读
-   `doc/guides/TESTBENCH_GUIDE.md`;涉排障:读 `doc/guides/PITFALLS.md`。
+   `doc/guides/TESTBENCH_GUIDE.md`;涉 cocotb / Verilator:分别读 `doc/guides/COCOTB_GUIDE.md` /
+   `doc/guides/VERILATOR_GUIDE.md`;涉排障:读 `doc/guides/PITFALLS.md`。
 3. 涉文档维护:读 `doc/standards/DOC_MAINTENANCE.md`。
 4. 获取项目事实:读根目录 `PROJECT.yaml`(见 §2)。
 
@@ -36,6 +37,8 @@
 │   ├── guides/VIVADO_GUIDE.md    # Vivado 工程流程与准出边界
 │   ├── guides/TCL_COMMANDS.md    # Vivado TCL 命令速查与安全约定
 │   ├── guides/TESTBENCH_GUIDE.md # Verilog/cocotb TB 编写与门禁指南
+│   ├── guides/COCOTB_GUIDE.md  # cocotb 1.9.2 API/Makefile/协作速查
+│   ├── guides/VERILATOR_GUIDE.md # Verilator 5.020 lint/仿真/性能速查
 │   ├── guides/PITFALLS.md        # 排障字典(Negative Memory,四段式)
 │   └── templates/                # 复用文档结构:REVIEW_TEMPLATE / PROBLEM_BASELINE_TEMPLATE
 ├── verification/                 # 项目验证资产容器(仿真/lint/cocotb/model/stub;当前为空容器)
@@ -121,6 +124,7 @@
 - **验证资产容器与分类**:`verification/README.md`。
 - **Vivado 流程与 TCL 参考**:`doc/guides/VIVADO_GUIDE.md`、`doc/guides/TCL_COMMANDS.md`。
 - **Testbench 编写指南**:`doc/guides/TESTBENCH_GUIDE.md`。
+- **仿真工具速查**:`doc/guides/COCOTB_GUIDE.md`、`doc/guides/VERILATOR_GUIDE.md`。
 
 实例化后:工程自己的构建 / 验证命令记录于本文件 §6,并与实例 `scripts/` 中的实体脚本保持一致。
 

@@ -39,6 +39,8 @@
 | `doc/guides/VIVADO_GUIDE.md` | NEW | 通用 Vivado Project/Non-Project 工程流程与准出边界 |
 | `doc/guides/TCL_COMMANDS.md` | NEW | Vivado TCL 命令分类、安全约定与最小模式 |
 | `doc/guides/TESTBENCH_GUIDE.md` | NEW | Verilog/cocotb TB 结构、检查器、超时、分层与负向验证指南 |
+| `doc/guides/COCOTB_GUIDE.md` | NEW | cocotb 1.9.2 API、Makefile、版本边界与协作速查 |
+| `doc/guides/VERILATOR_GUIDE.md` | NEW | Verilator 5.020 lint、HDL TB、cocotb 与性能速查 |
 | `doc/templates/REVIEW_TEMPLATE.md` | MOVE(自 doc/specs/) | 设计审查模板(项目无关) |
 | `doc/templates/PROBLEM_BASELINE_TEMPLATE.md` | MOVE(自 doc/specs/) | 问题基线方法模板 |
 | `verification/README.md` | NEW | 验证资产容器语义与分类约定(document-only) |

@@ -6,6 +6,24 @@
 > **边界说明**:本文件的"模板演进"条目(自 v2.0 起)属于 **Template Governance**,不属于项目实例 payload
 > (见 `CLAUDE.md` §7)。实例化后,项目自身的历史从实例的 `CHANGELOG.md` 起记,不回流本文件。
 
+## 2026-08-28 - cocotb and Verilator collaboration guides
+
+动机:为模板固定版本提供可复制、可评审且适合并行协作的 cocotb / Verilator 最小写法,避免从新版文档
+复制不兼容变量或把本机调试参数固化到共享入口。
+
+改动:
+- 新增 `doc/guides/COCOTB_GUIDE.md`:覆盖 cocotb 1.9.2 testcase、时钟 / 复位 / ReadOnly、局部与
+  全局 timeout、Makefile、构建隔离、JUnit 和 1.9.2 → 2.x 变量边界;
+- 新增 `doc/guides/VERILATOR_GUIDE.md`:覆盖 Verilator 5.020 lint、filelist、自包含 HDL TB、
+  `--timing`、cocotb 参数、warning 策略、性能优化顺序和 Vivado 保真边界;
+- 模板正向 / 负向 cocotb fixture 增加 testcase timeout、无竞态复位释放和带 expected / actual 的
+  assertion 上下文;
+- 同步 Workspace Map、根 README、文档索引、维护规范、Manifest 与验证容器入口。
+
+验证:cocotb 1.9.2 正向 fixture 通过,负向 fixture 被 JUnit 门禁拒绝;Verilator 5.020 实测
+`--lint-only --language 1364-2001 -Wall` 与 `--binary --timing --Mdir` 命令,HDL TB 输出 `ALL PASS`;
+完整 `scripts/check_template.sh` 输出 `GATE: PASS` / `ALL PASS`。
+
 ## 2026-08-27 - Verilog and cocotb testbench guide
 
 动机:补齐从 RTL 契约到可重复 testbench、自动检查和准出门禁之间的操作指南。

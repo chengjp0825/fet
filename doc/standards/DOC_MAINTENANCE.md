@@ -28,6 +28,8 @@
     │   ├── VIVADO_GUIDE.md  # Vivado 工程流程与准出边界
     │   ├── TCL_COMMANDS.md  # Vivado TCL 命令速查与安全约定
     │   ├── TESTBENCH_GUIDE.md # Verilog/cocotb TB 编写与门禁指南
+    │   ├── COCOTB_GUIDE.md   # cocotb 1.9.2 API/Makefile/协作速查
+    │   ├── VERILATOR_GUIDE.md # Verilator 5.020 lint/仿真/性能速查
     │   └── PITFALLS.md      # 排障字典(Negative Memory,四段式)
     └── templates/           # [复用结构] 项目无关文档骨架
         ├── REVIEW_TEMPLATE.md

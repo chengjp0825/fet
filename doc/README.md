@@ -20,6 +20,8 @@
     │   ├── VIVADO_GUIDE.md  # Vivado 端到端工程流程与准出边界
     │   ├── TCL_COMMANDS.md  # Vivado TCL 命令级速查与安全约定
     │   ├── TESTBENCH_GUIDE.md # Verilog/cocotb TB 编写与门禁指南
+    │   ├── COCOTB_GUIDE.md   # cocotb 1.9.2 API/Makefile/协作速查
+    │   ├── VERILATOR_GUIDE.md # Verilator 5.020 lint/仿真/性能速查
     │   └── PITFALLS.md      # 排障字典(Negative Memory,四段式)
     └── templates/           # 可复用文档结构(实例按需复制采用,模板本身不含项目事实)
         ├── REVIEW_TEMPLATE.md            # 设计与代码审查模板
@@ -40,6 +42,8 @@
 | [guides/VIVADO_GUIDE.md](guides/VIVADO_GUIDE.md) | Vivado Project/Non-Project 流程、报告与准出 | 通用资产 |
 | [guides/TCL_COMMANDS.md](guides/TCL_COMMANDS.md) | Vivado TCL 命令分类、安全边界与最小模式 | 通用资产 |
 | [guides/TESTBENCH_GUIDE.md](guides/TESTBENCH_GUIDE.md) | Verilog/cocotb TB 结构、检查器、超时与分层 | 通用资产 |
+| [guides/COCOTB_GUIDE.md](guides/COCOTB_GUIDE.md) | cocotb 1.9.2 API、Makefile 与并行隔离速查 | 通用资产 |
+| [guides/VERILATOR_GUIDE.md](guides/VERILATOR_GUIDE.md) | Verilator 5.020 lint、TB、cocotb 与性能速查 | 通用资产 |
 | [templates/REVIEW_TEMPLATE.md](templates/REVIEW_TEMPLATE.md) | 证据化 FPGA / RTL / CDC / 时序 / 验证审查模板 | 通用资产 |
 | [templates/PROBLEM_BASELINE_TEMPLATE.md](templates/PROBLEM_BASELINE_TEMPLATE.md) | 含快照身份与证据矩阵的问题基线模板 | 首次冻结基线时采用 |
 | [README.md](../README.md) | 根级总览与 SSoT 速查 | 常驻 |
@@ -56,6 +60,7 @@
 - 排障 → `guides/PITFALLS.md`
 - Vivado 工程流程 → `guides/VIVADO_GUIDE.md`;命令速查 → `guides/TCL_COMMANDS.md`
 - Testbench 编写与门禁 → `guides/TESTBENCH_GUIDE.md`
+- cocotb / Verilator 具体写法 → `guides/COCOTB_GUIDE.md` / `guides/VERILATOR_GUIDE.md`
 - 设计审查 → `templates/REVIEW_TEMPLATE.md`;问题基线 → `templates/PROBLEM_BASELINE_TEMPLATE.md`
 - 自动化编排模式 → `scripts/README.md`(根外);验证容器 → `verification/README.md`;工具 → `tools/README.md`
 

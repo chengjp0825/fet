@@ -45,6 +45,7 @@
 | 架构事实 / 工程规范 / 指南 / 复用模板在哪? | `doc/architecture/` / `doc/standards/` / `doc/guides/` / `doc/templates/` |
 | Vivado 工程流程 / TCL 命令参考在哪? | `doc/guides/VIVADO_GUIDE.md` / `doc/guides/TCL_COMMANDS.md` |
 | Testbench 编写与门禁指南在哪? | `doc/guides/TESTBENCH_GUIDE.md` |
+| cocotb / Verilator 兼容写法在哪? | `doc/guides/COCOTB_GUIDE.md` / `doc/guides/VERILATOR_GUIDE.md` |
 | 验证资产 / 模板自测试 / 自动化脚本 / 辅助工具在哪? | `verification/` / `template_tests/` / `scripts/` / `tools/` |
 | 项目变更历史在哪? | 根 `CHANGELOG.md` |
 | 模板来源、版本、边界在哪? | `TEMPLATE_MANIFEST.md` |

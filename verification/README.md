@@ -6,6 +6,9 @@
 模板基础设施自己的受控正向/负向 fixture 位于根目录 `template_tests/`,不属于项目验证资产,
 不得复制后冒充实例项目功能验证。
 
+TB 方法见 `doc/guides/TESTBENCH_GUIDE.md`;工具写法见 `doc/guides/COCOTB_GUIDE.md` 与
+`doc/guides/VERILATOR_GUIDE.md`。
+
 ## 语义定义
 
 > `verification/` = 验证资产与验证环境:testbench、仿真配置、cocotb 测试、行为模型(model)、

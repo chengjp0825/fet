@@ -5,6 +5,8 @@
 
 编码规则见 [SPEC.md](../architecture/SPEC.md),门禁编排见
 [scripts/README.md](../../scripts/README.md),已验证的工具陷阱见 [PITFALLS.md](PITFALLS.md)。
+具体 API 和命令速查见 [COCOTB_GUIDE.md](COCOTB_GUIDE.md) 与
+[VERILATOR_GUIDE.md](VERILATOR_GUIDE.md)。
 
 本文以工具官方资料为依据:
 

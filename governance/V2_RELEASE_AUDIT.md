@@ -10,8 +10,6 @@
 > 依据:`README.md` / `CLAUDE.md` / `AGENTS.md` / `PROJECT.yaml` / `TEMPLATE_MANIFEST.md` /
 > `doc/**` / `scripts/README.md` / `tools/**` / `verification/README.md`
 
----
-
 ## Release Status
 
 ```text
@@ -28,8 +26,6 @@ Document Links      PASS
 ```
 
 **BLOCKER = 0** → 详见 Findings 与 Release Decision。
-
----
 
 ## Findings(检查项 → 证据 → 处理)
 
@@ -126,8 +122,6 @@ Document Links      PASS
 
 **处理**:无问题。
 
----
-
 ## 严重度汇总
 
 | 严重度 | 数量 | 明细 |
@@ -135,8 +129,6 @@ Document Links      PASS
 | BLOCKER | **0** | — |
 | WARNING | 1 | Governance 清单未含 doc/ 下两台 v2 审计文档 → **已修复** |
 | NOTE | 2 | ① `D:\FW\` 示例路径(允许)② `V1_..._REVIEW.md` 表格假链接渲染 → **已修复(②)** |
-
----
 
 ## Release Decision
 

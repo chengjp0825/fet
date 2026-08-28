@@ -11,8 +11,6 @@
 - 审查对象:V1 模板全树共 **15 个文件 / 6 个目录**(不含任何隐藏文件;经 `Get-ChildItem -Force` 核对无 .git / 无配置文件)
 - 审查状态:只读,未做任何修改
 
----
-
 ## 1. 审查范围与事实基线
 
 ### 1.1 资产清单(v1 基线)
@@ -54,8 +52,6 @@ FPGA_ENGINEERING_TEMPLATE/
 
 **结论:v1 树已基本实现模板净化，无 ETH 业务事实残留。** 仅存命中均落在任务允许的「Manifest 迁移/排除说明」与「通用 Xilinx 术语」两类语境。v2 需保持此基线,不得引入新残留。
 
----
-
 ## 2. 命名分析
 
 ### 2.1 文件命名
@@ -93,8 +89,6 @@ FPGA_ENGINEERING_TEMPLATE/
 
 **命名结论**:命名问题约 **4 处**(1 个脱轨文件名 + 1 个历史残留目录 + 1 个语义超载目录 + 2 个悬空引用)。
 
----
-
 ## 3. 目录职责分析
 
 逐目录回答"这个目录究竟负责什么":
@@ -124,8 +118,6 @@ FPGA_ENGINEERING_TEMPLATE/
 | `doc/specs/archive/`(reviews/ + drafts/) | `doc/README.md` L24、`doc/DOC_MAINTENANCE.md` L30/L82 | **目录从未创建**。DOC_MAINTENANCE 规定了"临时文档归档冻结区",但本模板从未落地该机制 |
 | `tools/` | `AGENTS.md` §工程结构 | 目录不存在 |
 
----
-
 ## 4. 文件职责分析
 
 | 文件 | 类别 | 职责判定 |
@@ -145,8 +137,6 @@ FPGA_ENGINEERING_TEMPLATE/
 | `scripts/README.md` | 自动化模式 | 模式价值高;但 §2 回归/§3 lint 偏"验证自动化"而不纯属 scripts;引用了 `xsim_check/` 旧路径;ASCII 铁律重复 |
 | `xsim_check/cocotb/setup_cocotb.sh` | 环境工具 | 纯 ASCII ✓,注释规范;属 **Tooling**(环境供给),当前位置 `verification` 名实不符 |
 | `xsim_check/cocotb/debug_build.sh` | 测试辅助 | 薄封装(单测调试);属 **Tooling**(测试辅助),与 setup_cocotb 宜同置 |
-
----
 
 ## 5. SSoT 分析:未来每类事实应在哪里维护
 
@@ -168,8 +158,6 @@ FPGA_ENGINEERING_TEMPLATE/
 - "方法正文"与"项目事实"未分离:模板级模式(scripts/README)与实例级命令(CLAUDE.md TBD)混于同层。
 - 版本快照(工具链)在 3 个文件重复表达,无唯一来源。
 - v2 修复方向:`PROJECT.yaml`(事实 SSoT)+ 文档内只保留模板级方法与指针 — 具体见 V2_ARCHITECTURE_MATRIX.md。
-
----
 
 ## 6. Agent Contract 分析(CLAUDE.md / AGENTS.md / OPERATING_RULES.md)
 
@@ -205,8 +193,6 @@ standards/OPERATING_RULES.md
 
 > **约束**:binding 规则只在 CLAUDE.md 出现一次;OPERATING_RULES 只承载"细则/Checklist/理由",标题注明"Agent 强制规则见 CLAUDE.md"。
 
----
-
 ## 7. Template / Project 边界分析
 
 ### 7.1 四象限划分(v1 现状)
@@ -224,8 +210,6 @@ standards/OPERATING_RULES.md
 2. **CHANGELOG 位置**:模板的 CHANGELOG 种子位于 `doc/specs/`,但 CHANGELOG 应属"项目历史",模板只应提供**空结构 + 位置约定**(根目录)。
 3. **模板"完整性"幻觉**:`doc/specs/archive/` 的引用暗示 v1 想提供归档机制但未落地 → 留下悬空结构,违反"不为完整创建虚假结构"。
 
----
-
 ## 8. 结构性问题汇总(映射 v2 十项核心目标)
 
 | # | v2 核心目标 | v1 现实 | 严重度 |
@@ -242,8 +226,6 @@ standards/OPERATING_RULES.md
 | 10 | 不创建大量空目录 | 未创建空目录(已被引用未落地的 archive 属"虚拟空目录") | 低 |
 | 11 | 允许删除无长期价值结构 | 现有结构基本均可映射为非删除操作;`doc/specs/` 目录级删除为最合理解 | 中 |
 | 12 | 重构可解释可审计 | 本审查 + V2_ARCHITECTURE_MATRIX 提供完整解释链 | — |
-
----
 
 ## 9. 结论与 Phase 2 建议
 

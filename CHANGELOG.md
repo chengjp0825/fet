@@ -6,6 +6,73 @@
 > **边界说明**:本文件的"模板演进"条目(自 v2.0 起)属于 **Template Governance**,不属于项目实例 payload
 > (见 `CLAUDE.md` §7)。实例化后,项目自身的历史从实例的 `CHANGELOG.md` 起记,不回流本文件。
 
+## 2026-08-27 - Verilog and cocotb testbench guide
+
+动机:补齐从 RTL 契约到可重复 testbench、自动检查和准出门禁之间的操作指南。
+
+改动:
+- 新增 `doc/guides/TESTBENCH_GUIDE.md`:覆盖 Verilog-2001 TB 骨架、时钟/复位、激励与采样、
+  期望模型、PASS/FAIL/timeout、cocotb 边界、验证分层、负向验证与 review checklist;
+- 明确波形只用于诊断,正式回归联合判定退出码、`ALL PASS`、失败标记、JUnit 和外层 timeout;
+- 按 AMD UG900、cocotb 与 Verilator 官方文档补充行为仿真 / 网表仿真的 GSR 边界、cocotb
+  日志 / 异常 / timeout 语义、Verilator `--timing` 和厂商模型限制;
+- 明确 Vivado `create_testbench` 生成 SystemVerilog,不符合模板 Verilog-2001 契约,不得直接采用;
+- 同步根 README、文档索引、Workspace Map、维护规范与 Manifest。
+
+验证:指南中的 Verilog-2001 counter TB 使用 Verilator 5.020、`--language 1364-2001`、`--timing`
+和 `-Wall` 完成编译执行,退出码 0 且输出 `ALL PASS`;实测并修复了复位同边沿释放竞态、失败 / 成功
+分支不互斥和源文件 `timescale` 不一致三个问题。
+
+## 2026-08-27 - repository hygiene and governance structure
+
+动机:补齐模板复制为独立工程后所需的 Git、依赖和贡献基础设施,并让模板治理档案可整体隔离。
+
+改动:
+- 新增 `.gitignore`:排除 Vivado、仿真器、Verilator、Python 与本地构建输出,保留 `.xci`、`.bd`、
+  XDC、RTL 和重建 TCL 等源资产;
+- 新增 `.gitattributes`:统一文本 LF,并标记 bitstream、checkpoint、波形与平台导出文件为 binary;
+- 新增 `tools/cocotb/requirements.txt` 作为 Python 包版本 pin SSoT;setup 脚本改为读取该文件;
+- 新增 `CONTRIBUTING.md`:定义模板贡献边界和完整门禁入口;
+- 新增 `governance/`,集中四份 v1/v2 历史重构与发布审计;同步全部活动地图和引用;
+- 静态不变量检查扩展到 `.gitignore`、`.gitattributes` 和 requirements 文本。
+
+未新增 CI workflow。`LICENSE` 与 `CODEOWNERS` 分别需要许可证和负责人选择,本轮不代填。
+
+## 2026-08-27 - all-Markdown semantic and format convergence
+
+动机:提高语义清晰度,删除无信息量字符,并确保全部 Markdown 的术语、职责和引用一致。
+
+改动:
+- 审计仓库内全部 22 份 Markdown;活动文档按当前 SSoT 收敛,治理快照不改写历史结论;
+- 删除重复水平分隔线、尾随空白和多余连续空行,统一列表标记与标题分隔符;
+- 根 README 的环境段收敛为导航和执行入口;版本快照留在 Manifest,安装细节留在 tools 指南;
+- 补齐文档维护规范中的 Vivado/TCL 指南地图,统一 lint/cocotb/stub 大小写;
+- 修正 `PITFALLS.md` 已有模板通用条目却仍被描述为“空白种子”的语义冲突。
+
+边界:未删除安全条件、门禁、验证证据或历史审计结论。
+
+## 2026-08-27 - Vivado workflow and TCL command guides
+
+动机:把外部提供的 Vivado 流程素材收敛为符合模板边界、Verilog-2001 契约和证据门禁的通用指南,
+同时将流程解释与命令速查分离。
+
+改动:
+- 新增 `doc/guides/VIVADO_GUIDE.md`:覆盖上下文、Project/Non-Project、RTL/XDC/IP/BD、构建、
+  报告、准出、可移植性和失败定位;
+- 新增 `doc/guides/TCL_COMMANDS.md`:按路径、工程、fileset、对象、IP/BD、run、实现、报告、
+  导出和错误处理分类命令,标注查询/修改/生成副作用;
+- 移除素材中的器件猜测、固定 PS/MIO/AXI 参数、SystemVerilog/VHDL、绝对路径 glob、固定 jobs、
+  盲目覆盖与仅凭 `PROGRESS=100%` 判成功等不通用模式;
+- 合并补充 BD 修改/查询、产品导出、功耗优化、checkpoint、报告、仿真导出和调试核命令,
+  同时标注破坏性操作、自动化副作用和诊断构建边界;
+- 同步根 README、文档索引、Workspace 地图与 Manifest。
+
+验证:Vivado 2023.2 batch mode 对最终 79 个 TCL 命令主题逐项执行 `help` 校验,全部存在;
+校验仅创建 `/tmp` 内存工程且退出码为 0,未生成或修改仓库工程资产。
+
+文档一致性修复:`PITFALLS.md` 的实际规范为 Symptom / Root Cause / Fix / Verification 四段式;
+同步修正 Workspace Map、文档索引、维护规范、操作规则、Vivado 指南与 Manifest 中陈旧的“三段式”描述。
+
 ## 2026-08-27 - platform-neutral Linux environment documentation
 
 动机:移除特定 Linux 承载方式及跨系统路径桥接假设,使环境说明只依赖 Linux / POSIX shell
@@ -123,8 +190,6 @@ PowerShell、宿主系统命令或特殊挂载路径。
 - 新增 `doc/V2_RELEASE_AUDIT.md`:10 项 Release Status 全 PASS,BLOCKER = 0,Release Decision = RELEASE READY;
 - 可点击 Markdown 链接 11/11 有效;路径移植 / ETH / SSoT / 命名审核全通过;
 - 未改变 v2.0 目录架构,未新增能力。
-
----
 
 ## 2026-08-24 - v2.0 initialization / architecture refactor
 

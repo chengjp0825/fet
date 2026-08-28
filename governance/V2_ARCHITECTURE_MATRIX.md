@@ -14,8 +14,6 @@
   - Ownership ∈ `{Project, Architecture, Standard, Guide, Template, Verification, Automation, Tooling, Agent}`
   - SSoT = 每类事实/规则在 v2 的**唯一**维护位置;发现冲突处一律给出唯一归属,不保留双 SSoT。
 
----
-
 ## 1. 资产迁移矩阵(v1 全量资产)
 
 ### 1.1 根目录文件
@@ -76,8 +74,6 @@
 | -------- | ------- | ------ | ------ | --------- | ---- |
 | `V1_TEMPLATE_ARCHITECTURE_REVIEW.md`(Phase 1 已建) | 根目录(原样) | KEEP | 本次重构 Phase 1 审阅资产;与 V2 Matrix 一并作为**可审计重构链**;Manifest 注明"transition artifact,实例化时不传播" | Architecture | 重构审计(transition-only) |
 
----
-
 ## 2. Naming Policy(v2 正式命名规范)
 
 | 规则 | 规定 | 例外/说明 |
@@ -92,8 +88,6 @@
 | **v1 残留处置** | `pitfalls.md`→`PITFALLS.md`;`xsim_check/` 与 `specs/` 解散;禁止再产生"工具名+职责"混名目录 | — |
 | **refactor transition 专名** | `V1_TEMPLATE_ARCHITECTURE_REVIEW.md` / `V2_ARCHITECTURE_MATRIX.md` 的 `V1/V2` 前缀是 lineage 语义,予以保留 | 仅限 transition artifact |
 
----
-
 ## 3. Ownership 归属(每资产唯一主)
 
 | Ownership | 归其资产 |
@@ -107,8 +101,6 @@
 | **Automation** | `scripts/README.md`(编排模式) |
 | **Tooling** | `tools/README.md`、`tools/cocotb/setup_cocotb.sh`、`tools/cocotb/debug_build.sh` |
 | **Agent** | `CLAUDE.md`(唯一工作规范)、`AGENTS.md`(兼容性指针) |
-
----
 
 ## 4. 关键设计决议(Phase 1 问题 → v2 收敛)
 
@@ -183,8 +175,6 @@ standards/OPERATING_RULES.md ← 工程标准正文(细则/Checklist/理由),被
 - **不预设模板结构**:归档机制是**活跃项目实例**的需求,不是模板脚手架需求;模板不创建 archive 目录,不为其定义目录约定。
 - **给实例的自由度**:standards/DOC_MAINTENANCE.md 仅以一句说明"项目实例如需要历史冻结区,可自行在实例内定义(如 `doc/archive/`),模板不强制"——是能力说明,不是模板结构。
 
----
-
 ## 5. SSoT 总表(v2 唯一归属)
 
 | 事实/规则类别 | 唯一维护位置 |
@@ -204,8 +194,6 @@ standards/OPERATING_RULES.md ← 工程标准正文(细则/Checklist/理由),被
 | 共享编码规则(ASCII 铁律) | `CLAUDE.md`(binding)+ 其他文件仅引用 |
 
 冲突已全部消解,无"双 SSoT"残留。
-
----
 
 ## 6. 最终 V2 目录树草案
 
@@ -268,8 +256,6 @@ FPGA_ENGINEERING_TEMPLATE/                      (v2.0)
 | `doc/architecture/SYSTEM_DESIGN.md` / `DATA_CONTRACTS.md` | **不创建** | 同上;实例化后按需建立 |
 | `verification/xsim|verilator|cocotb|models|stubs/` | **不创建空目录** | 当前无真实资产;仅作语义约定写入 verification/README |
 | 根目录 `V1_*` / `V2_*` 文档 | **保留于根** | 任务 §十九 要求的可审计重构交付物;Manifest 注明 transition artifact,实例化不传播 |
-
----
 
 ## 7. 状态声明
 

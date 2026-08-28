@@ -11,7 +11,8 @@
 
 ## Source Lineage
 
-- **v2.0** 由本模板 **v1.0** 按 `V2_ARCHITECTURE_MATRIX.md` 系统重构而来(v1 只读审查见 `V1_TEMPLATE_ARCHITECTURE_REVIEW.md`)。
+- **v2.0** 由本模板 **v1.0** 按 `governance/V2_ARCHITECTURE_MATRIX.md` 系统重构而来
+  (v1 只读审查见 `governance/V1_TEMPLATE_ARCHITECTURE_REVIEW.md`)。
 - **v1.0** 源:ETH mature FPGA project 的工程基础设施提炼(infrastructure / methodology only)。
   "ETH" 仅出现在本文件的 lifespan / exclusion 说明语境中,任何 ETH 业务事实从未进入模板。
 - 模板只继承"工程基础设施与工作方法",**不是任何项目的副本,也不是任何工程的历史证据**。
@@ -27,13 +28,17 @@
 | `PROJECT.schema.json` | NEW | PROJECT.yaml Draft 2020-12 schema(active 状态条件校验) |
 | `CHANGELOG.md` | MOVE + REWRITE(自 doc/specs/) | 项目变更历史(根目录);含模板演进条目(治理档案) |
 | `TEMPLATE_MANIFEST.md` | REWRITE | 本文档(v2.0) |
-| `V1_TEMPLATE_ARCHITECTURE_REVIEW.md` | KEEP(transition) | 治理:重构审阅 |
-| `V2_ARCHITECTURE_MATRIX.md` | NEW(transition) | 治理:v1→v2 迁移映射 |
+| `.gitignore` / `.gitattributes` | NEW | 生成物排除与 Git 文本/二进制属性 |
+| `CONTRIBUTING.md` | NEW | 通用贡献边界与验证入口 |
+| `governance/` | MOVE + CONSOLIDATE | v1/v2 重构、迁移、自审计与发布审计快照 |
 | `doc/README.md` | REWRITE | 文档索引(四类别) |
 | `doc/architecture/SPEC.md` | KEEP | HDL 编码规范全文(UG901,项目无关) |
 | `doc/standards/DOC_MAINTENANCE.md` | MOVE + REWRITE(自 doc/) | 文档生命周期 / SSoT / 防腐(元规则) |
 | `doc/standards/OPERATING_RULES.md` | SPLIT(自 doc/guides/) | 工程标准细则(Impact Checklist / 验证闭环);binding 部分归 CLAUDE.md |
-| `doc/guides/PITFALLS.md` | RENAME(自 pitfalls.md) | 排障字典(Negative Memory,三段式,空白种子) |
+| `doc/guides/PITFALLS.md` | RENAME(自 pitfalls.md) | 四段式排障字典;含模板通用条目与实例追加区 |
+| `doc/guides/VIVADO_GUIDE.md` | NEW | 通用 Vivado Project/Non-Project 工程流程与准出边界 |
+| `doc/guides/TCL_COMMANDS.md` | NEW | Vivado TCL 命令分类、安全约定与最小模式 |
+| `doc/guides/TESTBENCH_GUIDE.md` | NEW | Verilog/cocotb TB 结构、检查器、超时、分层与负向验证指南 |
 | `doc/templates/REVIEW_TEMPLATE.md` | MOVE(自 doc/specs/) | 设计审查模板(项目无关) |
 | `doc/templates/PROBLEM_BASELINE_TEMPLATE.md` | MOVE(自 doc/specs/) | 问题基线方法模板 |
 | `verification/README.md` | NEW | 验证资产容器语义与分类约定(document-only) |
@@ -42,10 +47,12 @@
 | `template_tests/` | NEW | 受控 Verilog-2001+cocotb 正向/负向门禁 fixture |
 | `tools/README.md` | NEW | 辅助工具索引 |
 | `tools/cocotb/setup_cocotb.sh` | MOVE(自 xsim_check/cocotb/) | Python/cocotb/元数据校验依赖环境供给;验证外部 Verilator |
+| `tools/cocotb/requirements.txt` | NEW | cocotb、PyYAML 与 jsonschema 版本 pin SSoT |
 | `tools/cocotb/debug_build.sh` | MOVE(自 xsim_check/cocotb/) | 单测调试包装工具 |
 
 **REMOVE(v1 → 无)**:`doc/specs/`(目录,成员已迁移)、`xsim_check/`(目录,成员已迁 `tools/cocotb/`)、
-`doc/specs/archive/`(被引用但从未存在的悬空引用,已清除)。详细映射见 `V2_ARCHITECTURE_MATRIX.md`。
+`doc/specs/archive/`(被引用但从未存在的悬空引用,已清除)。详细映射见
+`governance/V2_ARCHITECTURE_MATRIX.md`。
 
 ## Template Governance(重要边界)
 
@@ -53,8 +60,7 @@
 
 以下文件是模板自身的治理 / 演进档案,记录模板的来源、架构演进与版本历史:
 
-- `V1_TEMPLATE_ARCHITECTURE_REVIEW.md` / `V2_ARCHITECTURE_MATRIX.md`
-- `doc/V2_ARCHITECTURE_REVIEW.md` / `doc/V2_RELEASE_AUDIT.md`(v2 自审计 / Release 审计)
+- `governance/` 内全部文件
 - `TEMPLATE_MANIFEST.md`(本文档)
 - `CHANGELOG.md` 中属于"模板演进"的条目
 
@@ -111,7 +117,7 @@
 - **Environment snapshot(SSoT,模板开发机)**:Vivado 2023.2(Windows);Linux + Verilator 5.020;
   cocotb 1.9.2、PyYAML 6.0.2、jsonschema 4.23.0。**新机器使用前须核对**;
   cocotb 与 Verilator 版本须匹配(升级需两者同步)。
-  这些脚本内的版本 pin 为执行事实,须与本文件声明一致。
+  Python 包版本由 `tools/cocotb/requirements.txt` 固定,须与本文件声明一致。
 - **当前 Linux 用户级落位**:Verilator 位于 `$HOME/.local/verilator-5.020`,命令由
   `$HOME/.local/bin` 暴露;Python 环境位于 `$HOME/cocotb_venv`;`$HOME/.profile` 负责新登录
   shell 的 PATH。该落位不需要 root 权限,仅是本机环境配置,不是项目路径契约。
@@ -143,4 +149,5 @@
 v2.0 全树执行关键词扫描(工程名、顶层模块名、器件型号、板卡、PHY、协议、引脚、时钟数值、
 时序数值、问题编号、时间戳等):**零业务命中**。允许的命中语境仅为:
 本文件的 lineage / exclusion 说明(如 "ETH" 裸词)、`scripts/README.md` 与 `REVIEW_TEMPLATE.md`
-中的通用 Xilinx 术语(如 MMCM / GTX/MGT)。细化自审计见 `doc/V2_ARCHITECTURE_REVIEW.md`。
+中的通用 Xilinx 术语(如 MMCM / GTX/MGT)。细化自审计见
+`governance/V2_ARCHITECTURE_REVIEW.md`。

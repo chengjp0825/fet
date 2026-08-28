@@ -1,19 +1,17 @@
-# CLAUDE.md —— FPGA Engineering Workspace Standard v2.0(Agent 工作规范 SSoT)
+# CLAUDE.md - FPGA Engineering Workspace Standard v2.0(Agent 工作规范 SSoT)
 
 > 本文件是 Agent 工作的**唯一规范 SSoT**(Agent Operating Contract)。
 > `AGENTS.md` 仅为兼容性入口,指向本文件;`doc/standards/OPERATING_RULES.md` 为工程标准细则,不重复 binding 条款。
 > 模板自身不含任何工程事实;实例化项目后在 `PROJECT.yaml` 填写事实,并同步刷新 §8 状态。
 
----
-
 ## 0. 读取顺序(每次会话)
 
 1. 本文件(地图 + 铁律 + 命令 / 门禁)。
-2. 涉 RTL / 约束:先读 `doc/architecture/SPEC.md`;涉排障:先读 `doc/guides/PITFALLS.md`。
+2. 涉 RTL / 约束:先读 `doc/architecture/SPEC.md`;涉 Vivado 流程 / TCL:读
+   `doc/guides/VIVADO_GUIDE.md` / `doc/guides/TCL_COMMANDS.md`;涉 testbench:读
+   `doc/guides/TESTBENCH_GUIDE.md`;涉排障:读 `doc/guides/PITFALLS.md`。
 3. 涉文档维护:读 `doc/standards/DOC_MAINTENANCE.md`。
 4. 获取项目事实:读根目录 `PROJECT.yaml`(见 §2)。
-
----
 
 ## 1. Workspace 地图(v2.0)
 
@@ -23,27 +21,30 @@
 ├── CHANGELOG.md                  # 项目变更历史(根目录;本文件中"模板演进"条目属治理档案,见 §7)
 ├── PROJECT.yaml                  # 项目事实入口(机器可读,唯一 SSoT)
 ├── PROJECT.schema.json           # PROJECT.yaml 结构与状态条件约束
+├── .gitattributes                # Git 文本、LF 与二进制属性
+├── .gitignore                    # 工具链与本地生成物排除
 ├── CLAUDE.md                     # 本文件:唯一 Agent 工作规范
 ├── AGENTS.md                     # 兼容性指针
+├── CONTRIBUTING.md               # 通用贡献边界与验证入口
 ├── TEMPLATE_MANIFEST.md          # 模板来源 / 版本 / 环境快照 / 排除项
-├── V1_TEMPLATE_ARCHITECTURE_REVIEW.md   # 治理:重构审阅(transition)
-├── V2_ARCHITECTURE_MATRIX.md            # 治理:迁移映射(transition)
+├── governance/                   # 模板治理与历史审计,不属实例工作文档
 ├── doc/
 │   ├── README.md                 # 文档索引
 │   ├── architecture/SPEC.md      # HDL 编码规范全文(UG901)——改 RTL 前必读
 │   ├── standards/DOC_MAINTENANCE.md    # 文档生命周期 / SSoT / 防腐(元规则)
 │   ├── standards/OPERATING_RULES.md    # 工程标准细则(Impact Checklist / 验证闭环)
-│   ├── guides/PITFALLS.md        # 排障字典(Negative Memory,三段式)
+│   ├── guides/VIVADO_GUIDE.md    # Vivado 工程流程与准出边界
+│   ├── guides/TCL_COMMANDS.md    # Vivado TCL 命令速查与安全约定
+│   ├── guides/TESTBENCH_GUIDE.md # Verilog/cocotb TB 编写与门禁指南
+│   ├── guides/PITFALLS.md        # 排障字典(Negative Memory,四段式)
 │   └── templates/                # 复用文档结构:REVIEW_TEMPLATE / PROBLEM_BASELINE_TEMPLATE
-├── verification/                 # 项目验证资产容器(仿真/Lint/cocotb/model/stub;当前为空容器)
+├── verification/                 # 项目验证资产容器(仿真/lint/cocotb/model/stub;当前为空容器)
 ├── template_tests/               # 模板自身正向/负向 Verilog+cocotb fixture
 ├── scripts/                      # 模板自检实体 + 项目自动化 Automation Index
-└── tools/                        # 辅助工具(cocotb 环境 / 调试)
+└── tools/                        # 辅助工具(cocotb 依赖 / 环境 / 调试)
 ```
 
 内聚纪律:本文件只保存**当前真相**(地图 + 铁律 + 命令 / 门禁 + 状态);规范细则与历史不在此展开。
-
----
 
 ## 2. 项目事实入口:PROJECT.yaml(唯一 SSoT)
 
@@ -59,8 +60,6 @@
   Verilog / IEEE 1364-2001。模板自身不携带器件、板卡、顶层、时钟或业务事实。
 - **实例化后**:文档 / 脚本引用 `PROJECT.yaml` 或项目实际资产,不在文档散落第二份事实。
 
----
-
 ## 3. 工程方法铁律(binding,唯一此处定义)
 
 1. **Spec → Plan → Tasks → Verify**:复杂 / 多文件任务按阶段推进,禁止不做影响面分析直接动代码。
@@ -74,8 +73,6 @@
 9. **SSoT**:参数 / 常量唯一真相在 RTL 顶层 Parameter 或常量包;项目级上下文的机器唯一真相在 `PROJECT.yaml`;
    文档只解释意图,不整段贴易变源码、不复制设计参数。
 10. **禁止无边界扫描**:收口即止;已定稿项不重复验证;不为"文档完整"补推断。
-
----
 
 ## 4. 编码红线与门禁指针
 
@@ -91,8 +88,6 @@
   不含 `<failure` / `<error`。不接受"理论上没问题"。门禁编排模式见 `scripts/README.md`。
 - **确定性验证优先**:写入文档的所有执行命令须经实际终端执行验证,严禁写入未验证的推测性指令。
 
----
-
 ## 5. 文档 / 资产类别(职责 SSoT 表)
 
 | 类别 | 唯一位置 | 负责 |
@@ -106,13 +101,12 @@
 | 指南 | `doc/guides/` | 排障等流程指南 |
 | 可复用文档结构 | `doc/templates/` | 审查 / 问题基线模板 |
 | 项目变更历史 | 根 `CHANGELOG.md` | 逐轮"何时 / 改了什么 / 为什么" |
-| 验证资产 | `verification/` | 仿真 / Lint / cocotb / model / stub 容器 |
+| 验证资产 | `verification/` | 仿真 / lint / cocotb / model / stub 容器 |
 | 自动化入口 | `scripts/` | 构建 / 回归 / 门禁编排模式 |
 | 模板自测试 | `template_tests/` | 受控 Verilog-2001+cocotb 正向/负向 fixture |
 | 辅助工具 | `tools/` | 环境供给 / 测试辅助 |
 | 模板来源 / 版本 / 环境快照 | `TEMPLATE_MANIFEST.md` | lineage / exclusion / known limitations |
-
----
+| 模板治理与历史审计 | `governance/` | v1/v2 重构、迁移与发布审计快照 |
 
 ## 6. 常用命令与验证门禁
 
@@ -125,17 +119,16 @@
   cocotb 超时与 JUnit 判门等 → `scripts/README.md`(Automation Index)。
 - **cocotb 环境供给与单测调试**:`tools/cocotb/setup_cocotb.sh`、`tools/cocotb/debug_build.sh`。
 - **验证资产容器与分类**:`verification/README.md`。
+- **Vivado 流程与 TCL 参考**:`doc/guides/VIVADO_GUIDE.md`、`doc/guides/TCL_COMMANDS.md`。
+- **Testbench 编写指南**:`doc/guides/TESTBENCH_GUIDE.md`。
 
 实例化后:工程自己的构建 / 验证命令记录于本文件 §6,并与实例 `scripts/` 中的实体脚本保持一致。
-
----
 
 ## 7. Template Governance 边界(模板治理档案 ≠ 项目实例 payload)
 
 以下文件属于 Template 自身的**治理 / 演进档案(governance / meta)**,用于记录模板来源、架构演进与版本历史:
 
-- `V1_TEMPLATE_ARCHITECTURE_REVIEW.md` / `V2_ARCHITECTURE_MATRIX.md`(重构审阅与迁移映射);
-- `doc/V2_ARCHITECTURE_REVIEW.md` / `doc/V2_RELEASE_AUDIT.md`(v2 自审计与 Release 审计);
+- `governance/` 内全部历史审阅、迁移矩阵与发布审计;
 - `TEMPLATE_MANIFEST.md`(来源 / 版本 / 排除 / 环境快照);
 - 根 `CHANGELOG.md` 中属于"模板演进"的条目(v2.0 起)。
 
@@ -145,8 +138,6 @@
 2. 从模板初始化具体 FPGA 项目时,不得把上述档案直接作为项目工作文档传播 / 继承 / 继续维护;
    可将它们作为 lineage 参考,或从实例目录中移除。
 3. 项目自身的历史从实例化后的 `CHANGELOG.md` 起记;项目格式可沿用本模板格式,但条目归属项目。
-
----
 
 ## 8. 当前 Workspace 状态
 

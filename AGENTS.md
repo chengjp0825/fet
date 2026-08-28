@@ -8,6 +8,4 @@
 
 本文件不再定义任何独立规则、命令、目录职责或项目事实。
 
----
-
 *FPGA Engineering Workspace Standard v2.0*

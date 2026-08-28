@@ -3,7 +3,7 @@
 跨 FPGA 项目复用的**工程 Workspace 标准**:文档体系、Agent 协作契约、验证 / 构建 / 工具的职责正交与单一真相源(SSoT)。
 
 > 本模板自 v1.0(源自一个成熟 FPGA 工程的工程基础设施提炼)重构而来。
-> 来源与边界见 `TEMPLATE_MANIFEST.md`;重构审阅与迁移映射见 `V2_ARCHITECTURE_MATRIX.md`。
+> 来源与边界见 `TEMPLATE_MANIFEST.md`;历史重构与审计见 `governance/`。
 
 ## 这不是什么
 
@@ -43,9 +43,14 @@
 | Agent 的唯一工作规范在哪里? | `CLAUDE.md` |
 | `AGENTS.md` 做什么? | 仅兼容性入口,指向 `CLAUDE.md` |
 | 架构事实 / 工程规范 / 指南 / 复用模板在哪? | `doc/architecture/` / `doc/standards/` / `doc/guides/` / `doc/templates/` |
+| Vivado 工程流程 / TCL 命令参考在哪? | `doc/guides/VIVADO_GUIDE.md` / `doc/guides/TCL_COMMANDS.md` |
+| Testbench 编写与门禁指南在哪? | `doc/guides/TESTBENCH_GUIDE.md` |
 | 验证资产 / 模板自测试 / 自动化脚本 / 辅助工具在哪? | `verification/` / `template_tests/` / `scripts/` / `tools/` |
 | 项目变更历史在哪? | 根 `CHANGELOG.md` |
 | 模板来源、版本、边界在哪? | `TEMPLATE_MANIFEST.md` |
+| 模板历史审阅和迁移审计在哪? | `governance/` |
+
+Git 属性与生成物排除分别由 `.gitattributes` 和 `.gitignore` 维护;贡献边界见 `CONTRIBUTING.md`。
 
 > SSoT 冲突即结构缺陷;每类事实 / 规则只有一个维护位置(详见 `CLAUDE.md` §5)。
 
@@ -114,40 +119,15 @@
 > 当前仓库仍是模板,不含项目 RTL、XDC、TB 或 Vivado build 入口,因此不能直接产出 bitstream 或宣告项目门禁通过。
 > `template_tests/` 与 `scripts/check_template.sh` 只证明模板基础设施能接受正例并拒绝受控负例。
 
-## 环境假设
+## 环境与工具
 
-- 模板开发机快照:AMD **Vivado 2023.2**(Windows)、Linux + **Verilator 5.020**、**cocotb 1.9.2**。
-  这是模板环境快照,唯一维护于 `TEMPLATE_MANIFEST.md` → Known Limitations;**使用前须按新机器核对**。
-- 脚本铁律(纯 ASCII、无 BOM、无中文)唯一维护于 `CLAUDE.md` §编码红线;其余文档只引用不重述。
-
-## 本机环境配置与复核
-
-本模板采用用户级工具链,不依赖 `sudo`:Verilator 安装于
-`$HOME/.local/verilator-5.020`,其命令由 `$HOME/.local/bin` 暴露;cocotb 与元数据校验依赖安装于
-`$HOME/cocotb_venv`。版本事实仍以 `TEMPLATE_MANIFEST.md` → Known Limitations 为唯一 SSoT。
-
-登录 shell 会由 `$HOME/.profile` 把 `$HOME/.local/bin` 加入 `PATH`;已有终端可执行:
-
-```bash
-source "$HOME/.profile"
-```
-
-安装或重建 Python/cocotb 环境、随后执行模板完整自检:
+环境版本和开发机快照唯一维护于 `TEMPLATE_MANIFEST.md` → Known Limitations;安装方式、用户级路径和
+故障处理见 `tools/README.md`。新机器先核对版本,再执行:
 
 ```bash
 bash tools/cocotb/setup_cocotb.sh
 bash scripts/check_template.sh
 ```
 
-也可显式指定 PyPI 镜像或 venv 路径,详见 `tools/README.md`。`setup_cocotb.sh` 会验证外部
-Verilator,但不会替用户安装它。以上配置均位于用户目录,本机无需 root 权限;若新终端仍找不到
-`verilator`,先执行 `source "$HOME/.profile"`,再用 `verilator --version` 复核。
-
-### 原生 Linux 运行契约
-
-模板自检和 cocotb 工具只依赖 Linux / POSIX shell 环境,不依赖跨系统命令、特殊挂载路径或
-宿主系统的可执行文件。必需命令为 `bash`、`python3`、`make`、GNU `timeout`、`curl` 和
-Verilator;Python 包由独立 venv 供给。仓库路径可任意移动,脚本均从自身位置推导仓库根目录。
-
-当前开发机已在原生 Ubuntu 22.04、Linux 6.8 内核上执行完整正向/负向门禁并通过。其他原生
-Linux 发行版只要提供上述命令及匹配版本工具链,即可使用相同入口,无需 Windows 组件。
+模板运行入口面向 Linux / POSIX shell,不依赖跨系统命令、特殊挂载路径或固定仓库路径。脚本编码规则
+唯一维护于 `CLAUDE.md` §4。

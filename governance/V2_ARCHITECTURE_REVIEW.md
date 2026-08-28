@@ -8,8 +8,6 @@
 > `V2_ARCHITECTURE_MATRIX.md`(迁移映射)执行。三者构成可审计重构链。
 > 审计日期:2026-08-24
 
----
-
 ## 0. 结论速览
 
 | 检查项 | 结果 |
@@ -22,8 +20,6 @@
 | Verification Layout | **PASS** |
 | Template Isolation | **PASS** |
 | ETH Contamination | **PASS** |
-
----
 
 ## 1. v2 解决的 v1 问题
 
@@ -129,8 +125,6 @@
 - **verification 子目录**:实例拥有真实验证资产后按约定落位 xsim / verilator / cocotb / models / stubs。
 - **CI 模板**:基于 Automation Index 的持续集成编排示例。
 - **PROJECT.yaml 演进**:按实例反馈扩展字段(接口清单、时钟域清单等)——始终保持"元数据 / 上下文",不吞设计参数。
-
----
 
 ## 附录 A:最终目录树(v2.0)
 

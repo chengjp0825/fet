@@ -9,6 +9,8 @@ set -euo pipefail
 MIRROR="${1:-https://pypi.tuna.tsinghua.edu.cn/simple}"
 VENV_DIR="${2:-${COCOTB_VENV:-$HOME/cocotb_venv}}"
 PYTHON_BIN="$VENV_DIR/bin/python"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REQUIREMENTS_FILE="$SCRIPT_DIR/requirements.txt"
 TEMP_DIR="$(mktemp -d)"
 
 cleanup() {
@@ -24,6 +26,11 @@ for tool in python3 curl make; do
         exit 2
     fi
 done
+
+if [ ! -f "$REQUIREMENTS_FILE" ]; then
+    echo "ERROR: requirements file not found: $REQUIREMENTS_FILE" >&2
+    exit 2
+fi
 
 if [ ! -x "$PYTHON_BIN" ]; then
     echo "== create venv: $VENV_DIR =="
@@ -46,9 +53,7 @@ fi
 
 echo "== install pinned Python packages (index: $MIRROR) =="
 "$PYTHON_BIN" -m pip install --disable-pip-version-check -i "$MIRROR" \
-    "cocotb==1.9.2" \
-    "PyYAML==6.0.2" \
-    "jsonschema==4.23.0" \
+    -r "$REQUIREMENTS_FILE" \
     --quiet
 
 "$PYTHON_BIN" -c "from importlib.metadata import version; print('cocotb', version('cocotb')); print('jsonschema', version('jsonschema')); print('PyYAML', version('PyYAML'))"

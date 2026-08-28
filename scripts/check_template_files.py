@@ -28,7 +28,11 @@ def check_ascii(root, errors):
     for path in sorted(root.rglob("*")):
         if not path.is_file() or ".git" in path.parts:
             continue
-        if not (is_script(path) or path.suffix in {".py", ".v", ".json"}):
+        if not (
+            is_script(path)
+            or path.suffix in {".py", ".v", ".json", ".txt"}
+            or path.name in {".gitattributes", ".gitignore"}
+        ):
             continue
         data = path.read_bytes()
         if data.startswith(b"\xef\xbb\xbf"):

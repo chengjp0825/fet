@@ -6,8 +6,6 @@
 > **脚本编码**:脚本铁律(纯 ASCII、无 BOM、无中文)single SSoT 为 `CLAUDE.md` §编码红线;本文件仅引用。
 > cocotb 环境供给与单测调试位于 `tools/cocotb/`;验证资产容器见 `verification/README.md`。
 
----
-
 ## Automation Index
 
 | Category | Purpose | Entry Point | Input | Output |
@@ -52,8 +50,6 @@ JSON 可解析性与 `.sv` 禁令;`check_template.sh` 在此基础上运行 Veri
 
 每个实体脚本至少在头部 ASCII 注释中写明 Usage、输入、输出和退出码。任何可选阶段必须在汇总中明确打印
 `SKIPPED` 及原因,且上层仅对用户明确允许跳过的阶段接受 `SKIPPED`。
-
----
 
 ## 1. 构建脚本设计模式(出 bit 门禁,参考 TCL)
 

@@ -1,4 +1,4 @@
-# tools/ —— 开发与测试辅助工具
+# tools/ - 开发与测试辅助工具
 
 > `tools/` 承载**辅助工具**:环境供给、测试辅助、数据处理、波形 / 工具链辅助等。
 > 与 `verification/`(验证资产)、`scripts/`(自动化编排)正交——看内容职责,不看历史路径。
@@ -10,7 +10,8 @@
 | cocotb 环境供给 | `tools/cocotb/setup_cocotb.sh` | 创建 venv + 安装固定版本 cocotb/PyYAML/jsonschema(无 sudo,可指定镜像与 venv) | Linux / POSIX shell |
 | cocotb 单测调试 | `tools/cocotb/debug_build.sh` | 运行单个 cocotb 测试并输出完整日志 | Linux / POSIX shell |
 
-> 环境版本快照唯一维护于 `TEMPLATE_MANIFEST.md` → Known Limitations;脚本内版本 pin 为执行事实,须与之一致。
+> 环境版本快照唯一维护于 `TEMPLATE_MANIFEST.md` → Known Limitations;Python 包版本 pin 唯一维护于
+> `tools/cocotb/requirements.txt`,安装脚本读取该文件。
 
 ## cocotb 环境供给用法
 
@@ -44,7 +45,7 @@ bash tools/cocotb/debug_build.sh <TEST_NAME> <COCOTB_DIR>
 
 - 使用 `mktemp` 隔离临时下载并在退出时清理,不再使用固定 `/tmp/get-pip.py`。
 - 优先使用 Python `ensurepip`;仅在不可用时通过强制 HTTPS/TLS、失败检测和有限重试下载 PyPA bootstrap。
-- 固定安装 `cocotb==1.9.2`、`PyYAML==6.0.2`、`jsonschema==4.23.0`,安装后打印实际版本。
+- 按 `requirements.txt` 安装固定版本依赖,安装后打印实际版本。
 - 脚本不使用 sudo、不安装 Verilator;Verilator 缺失时明确返回环境错误。
 - 默认 venv 为 `$HOME/cocotb_venv`;可用第二个位置参数或 `COCOTB_VENV` 覆盖。
 

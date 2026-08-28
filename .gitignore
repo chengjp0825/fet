@@ -1,0 +1,46 @@
+# Vivado generated state and outputs
+.Xil/
+*.cache/
+*.runs/
+*.gen/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.jou
+*.log
+*.wdb
+*.pb
+*.str
+*.bit
+*.bin
+*.ltx
+*.dcp
+*.xsa
+
+# Simulator and Verilator outputs
+xsim.dir/
+sim_build/
+obj_dir/
+results.xml
+
+# Python generated files and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+cocotb_venv/
+
+# Template and project build outputs
+/build/
+/checkpoints/
+/output/
+/reports/
+
+# Editor and operating-system metadata
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

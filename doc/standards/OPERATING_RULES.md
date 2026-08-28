@@ -3,16 +3,12 @@
 > 本文件为**工程标准细则**(Impact Checklist / 验证闭环 / 决策记忆),属 `doc/standards/`。
 > **Agent 强制规则(binding)统一维护于 `CLAUDE.md`(唯一 SSoT);本文件不重复 binding 条款,只承载细则与可勾选清单。**
 
----
-
 ## 0. 位置与引用
 
 - binding 铁律(Spec→Plan→Tasks→Verify / 证据驱动 / 修改前确认 / 多级门禁 / 基线同步 / SSoT / 禁止无边扫描):`CLAUDE.md` §3。
 - 编码门禁与脚本铁律(ASCII single SSoT):`CLAUDE.md` §编码红线。
 - 排障字典:使用/沉淀见 `doc/guides/PITFALLS.md`。
 - 文档维护:见 `doc/standards/DOC_MAINTENANCE.md`。
-
----
 
 ## 1. 硬件修改影响面与边界 Checklist(HDL Impact Checklist)
 
@@ -48,8 +44,6 @@
   - 新增生产 RTL 使用 `.v`,按 IEEE 1364-2001 解析;不引入 `.sv` 或 SystemVerilog 专属语法;
   - Vivado、XSim、Verilator 与 cocotb 的源文件清单保持一致,编译顺序可重复。
 
----
-
 ## 2. 验证用例覆盖与闭环标准
 
 用例覆盖基线(验证计划由此展开):
@@ -67,8 +61,6 @@
 - **多级门禁次序**:静态 lint → 快速功能回归 → 硬件保真仿真 → 全量回归(自动化编排见 `scripts/README.md`);
 - **行为差异处理**:模型 / 桩与真实 IP 行为不一致必须记录并消除差异,禁止"默认等价"。
 
----
-
 ## 3. 决策与防返工记忆(细则)
 
 - **Negative Memory 查阅**:疑难 Bug 先查 `doc/guides/PITFALLS.md` 与根 `CHANGELOG.md`,
@@ -80,9 +72,7 @@
   - 凡缺证据的判定一律归 `Hypothesis`(待证假设),**严禁写成 Conclusion**(binding 见 `CLAUDE.md` §3 铁律 3);
   - 已证伪假设在原文标注"已被证伪",不静默删除。
 
----
+## 4. 排坑沉淀标准(四段式)
 
-## 4. 排坑沉淀标准(三段式)
-
-解决 Bug 或工具链暗坑后,按 `[故障现象] → [工具 / 环境版本 / 硬件前提] → [根本原因] →
-[修复对策与验证命令]` 追加至 `doc/guides/PITFALLS.md`(格式与示例见该文件)。
+解决 Bug 或工具链暗坑后,按 `[故障现象(Symptom)] → [根本原因(Root Cause)] →
+[修复方案(Fix)] → [验证命令(Verification)]` 追加至 `doc/guides/PITFALLS.md`(格式与示例见该文件)。
